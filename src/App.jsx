@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom"
+import { HashRouter as Router, Routes, Route, Link } from "react-router-dom"
 import Home from "./pages/Home"
 import Login from "./pages/Login"
 import Dashboard from "./pages/Dashboard"
@@ -6,8 +6,7 @@ import Admin from "./pages/Admin"
 
 function App() {
   return (
-    <BrowserRouter>
-      {/* 🔥 Navbar */}
+    <Router>
       <div className="bg-black text-white p-4 flex justify-between">
         <h1 className="font-bold">Golf Platform</h1>
 
@@ -19,14 +18,13 @@ function App() {
         </div>
       </div>
 
-      {/* Routes */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin" element={<Admin />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   )
 }
 
